@@ -5,7 +5,6 @@ import { Request, Response } from "express";
 
 export const createUser = async (req, res) => {
     try {
-        console.log('In the post call');   
         const { username, password } = req.body;
         const encryptedPassword = await encryptPassword(password);
         const userInfo = new User({ username, password: encryptedPassword });
@@ -27,13 +26,13 @@ export const createUser = async (req, res) => {
 }
 
 export const getUser = (req: Request, res: Response) => {
-    const token = req.cookies.token;
-    console.log('token', token);
-    if (!token) {
+    console.log('req.cookie', req.cookies);
+    
+    const userId = req.session.userInfo?.id;
+    console.log('token', userId);
+    if (!userId) {
         console.log('No token found');
         return res.status(401).send('Unauthorised');  
     }
-    const x = jwt.verify(token, process.env.JSON_WEB_TOKEN_SECRET);
-    console.log('x', x)
-    res.status(200).send(x)
+    res.status(200).send('User');
 }
