@@ -26,7 +26,6 @@ export const configureMiddlewares = (app: Application, config: MiddlewareConfig)
             cookie: COOKIE_CONFIG
         }));
     app.use((req, res, next) => {
-        console.log('Session ID:', req.sessionID);
         console.log('Session data:', JSON.stringify(req.session));
         console.log('req.cookie', req.cookies)
         next();

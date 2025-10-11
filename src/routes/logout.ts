@@ -4,6 +4,6 @@ import { logout } from "../controllers/logout.ts";
 
 export const getRouter = () => {
     const router = express.Router();
-    router.post('/', handleException(logout));
+    router.get('/', handleException(logout));
     return Router().use('/logout', router);
 }

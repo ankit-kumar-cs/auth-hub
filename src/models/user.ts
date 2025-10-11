@@ -18,7 +18,26 @@ const userSchema = new mongoose.Schema({
             },
             message: (): string => `Password should be a strong password`
         }
+    },
+    name: {
+        type: 'string',
+        validate: {
+            validator: function(v: string): boolean {
+                return v.length >= 3 && v.length < 30;
+            },
+            message: (): string => `Length of the name should be greater than two and less than 30`
+        }
+    },
+    photo: {
+        type: 'string'
+    },
+    googleId: {
+        type: 'string'
+    },
+    emailVerified: {
+        type: 'boolean',
+        default: false
     }
-})
+}, { timestamps: true })
 
 export const User = mongoose.model('User', userSchema);

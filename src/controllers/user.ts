@@ -25,14 +25,16 @@ export const createUser = async (req, res) => {
     }
 }
 
-export const getUser = (req: Request, res: Response) => {
+export const getUser = async (req: Request, res: Response) => {
     console.log('req.cookie', req.cookies);
+    console.log('req.session', req.session);
     
-    const userId = req.session.userInfo?.id;
+    const userId = req.session.userInfo?.id || req.session.passport.user;
     console.log('token', userId);
     if (!userId) {
         console.log('No token found');
         return res.status(401).send('Unauthorised');  
     }
-    res.status(200).send('User');
+     const userInfo = await User.findById(userId, { emailVerified: 1, username: 1, name: 1, photo: 1 });
+    res.status(200).send(userInfo);
 }

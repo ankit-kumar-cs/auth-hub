@@ -1,5 +1,5 @@
 export const COOKIE_CONFIG = {
-    maxAge: 30 * 1000, // 20 minutes
+    maxAge: 20 * 60 * 1000, // 20 minutes
     httpOnly: true,
     secure: false
 };
